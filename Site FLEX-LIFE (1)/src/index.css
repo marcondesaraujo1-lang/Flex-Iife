@@ -1,0 +1,372 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "DM Sans", sans-serif;
+    background: #fcfaf6;
+  }
+
+  ::selection {
+    background: #c8e6d5;
+    color: #315545;
+  }
+}
+
+@layer components {
+  .page-width {
+    width: min(100% - 2rem, 1240px);
+    margin-inline: auto;
+  }
+
+  .section-space {
+    padding-block: clamp(5rem, 10vw, 8.5rem);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-mark {
+    position: relative;
+    width: 2rem;
+    height: 2rem;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .brand-mark span {
+    position: absolute;
+    width: 11px;
+    height: 5px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    transform: rotate(-26deg);
+  }
+
+  .brand-mark span:first-child { left: 5px; top: 8px; }
+  .brand-mark span:last-child { right: 3px; bottom: 6px; }
+
+  .nav-link {
+    position: relative;
+    font-size: 0.83rem;
+    color: #426b59;
+    transition: color 180ms ease;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -0.45rem;
+    height: 1px;
+    background: #426b59;
+    transition: right 180ms ease;
+  }
+
+  .nav-link:hover::after { right: 0; }
+
+  .button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 999px;
+    padding: 0.85rem 1.5rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  }
+
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgb(49 85 69 / 0.18);
+  }
+
+  .button-dark { background: #315545; color: white; }
+  .button-dark:hover { background: #25483a; }
+
+  .menu-button {
+    display: grid;
+    width: 2.8rem;
+    height: 2.8rem;
+    place-content: center;
+    gap: 4px;
+    border: 1px solid rgb(66 107 89 / 0.25);
+    border-radius: 50%;
+  }
+
+  .menu-button span {
+    width: 17px;
+    height: 1px;
+    background: #315545;
+    transition: all 180ms ease;
+  }
+
+  .mobile-nav {
+    margin-inline: 1rem;
+    padding: 1rem;
+    border: 1px solid rgb(66 107 89 / 0.15);
+    border-radius: 1.5rem;
+    background: rgb(252 250 246 / 0.96);
+    box-shadow: 0 18px 50px rgb(49 85 69 / 0.12);
+    backdrop-filter: blur(18px);
+  }
+
+  .mobile-nav a { display: block; padding: 0.85rem 1rem; font-size: 0.95rem; }
+
+  .eyebrow, .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #426b59;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .hero-blob {
+    position: absolute;
+    right: -11%;
+    top: -14%;
+    width: 64%;
+    height: 100%;
+    border-radius: 0 0 0 48%;
+    background: #eaf4f8;
+  }
+
+  .hero-image-wrap {
+    position: relative;
+    height: min(66vw, 650px);
+    min-height: 430px;
+    overflow: hidden;
+    border-radius: 46% 46% 12rem 12rem;
+    box-shadow: 0 24px 70px rgb(67 91 80 / 0.13);
+  }
+
+  .floating-card {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-radius: 1.1rem;
+    background: rgb(255 255 255 / 0.91);
+    padding: 0.75rem 1rem;
+    font-size: 0.72rem;
+    color: #6b8176;
+    backdrop-filter: blur(12px);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-bottom: 1px solid #9eb6aa;
+    padding-block: 0.5rem;
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-size: clamp(2.7rem, 5.5vw, 4.8rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: #315545;
+  }
+
+  .section-title em {
+    font-family: "DM Serif Display", serif;
+    font-weight: 400;
+    color: #719886;
+  }
+
+  .image-frame {
+    height: min(80vw, 610px);
+    overflow: hidden;
+    border-radius: 2.8rem 2.8rem 10rem 2.8rem;
+  }
+
+  .mini-value {
+    display: flex;
+    min-height: 5.5rem;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 1px solid #cdd9d3;
+    padding-top: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .mini-value span { font-size: 0.65rem; color: #8da397; }
+
+  .step-card {
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 1.7rem;
+    background: rgb(255 255 255 / 0.04);
+    transition: transform 200ms ease, background 200ms ease;
+  }
+
+  .step-card:hover { transform: translateY(-6px); background: rgb(255 255 255 / 0.07); }
+
+  .step-image {
+    aspect-ratio: 1;
+    background-image: url("/images/flex-steps.png");
+    background-repeat: no-repeat;
+    background-size: 200% 200%;
+  }
+
+  .product-card {
+    overflow: hidden;
+    border: 1px solid #e4e5df;
+    border-radius: 1.75rem;
+    background: white;
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 55px rgb(49 85 69 / 0.11);
+  }
+
+  .product-image {
+    position: relative;
+    aspect-ratio: 1.47;
+    background-image: url("/images/product-grid.png");
+    background-repeat: no-repeat;
+    background-size: 300% 200%;
+    transition: transform 500ms ease;
+  }
+
+  .product-card:hover .product-image { transform: scale(1.025); }
+
+  .product-number {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.85);
+    font-size: 0.65rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .product-arrow {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid #d7e1dc;
+    border-radius: 50%;
+    transition: background 180ms ease, color 180ms ease;
+  }
+
+  .product-card:hover .product-arrow { background: #315545; color: white; }
+
+  .value-card {
+    min-height: 270px;
+    border-radius: 2rem;
+    background: rgb(255 255 255 / 0.65);
+    padding: 1.8rem;
+    transition: background 180ms ease, transform 180ms ease;
+  }
+
+  .value-card:hover { transform: translateY(-5px); background: white; }
+
+  .value-icon {
+    display: grid;
+    width: 4.25rem;
+    height: 4.25rem;
+    place-items: center;
+    border-radius: 1.4rem;
+    background: #c8e6d5;
+    font-family: "DM Serif Display", serif;
+    font-size: 1.8rem;
+    color: #315545;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 1.35rem;
+    border-radius: 2rem;
+    background: rgb(255 255 255 / 0.58);
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .contact-form label {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .contact-form input, .contact-form textarea {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid rgb(49 85 69 / 0.25);
+    background: transparent;
+    padding: 0.8rem 0;
+    font-size: 0.92rem;
+    font-weight: 400;
+    letter-spacing: normal;
+    outline: none;
+    text-transform: none;
+    transition: border-color 180ms ease;
+  }
+
+  .contact-form input:focus, .contact-form textarea:focus { border-color: #315545; }
+  .contact-form textarea { resize: vertical; }
+
+  .social-link {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid rgb(49 85 69 / 0.25);
+    border-radius: 50%;
+    font-size: 0.72rem;
+    font-weight: 600;
+    transition: background 180ms ease, color 180ms ease;
+  }
+
+  .social-link:hover { background: #315545; color: white; }
+}
+
+@media (max-width: 1023px) {
+  .hero-blob { right: -30%; top: 18%; width: 110%; height: 76%; }
+}
+
+@media (max-width: 639px) {
+  .hero-image-wrap {
+    height: 470px;
+    min-height: 0;
+    border-radius: 38% 38% 5rem 5rem;
+  }
+
+  .hero-image-wrap img {
+    object-position: 61% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
